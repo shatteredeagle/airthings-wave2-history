@@ -1,0 +1,7 @@
+sync:
+  fields:
+    address:
+      required: false
+      example: "AA:BB:CC:DD:EE:FF"
+      selector:
+        text:

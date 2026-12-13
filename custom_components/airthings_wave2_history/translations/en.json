@@ -1,0 +1,35 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Airthings Wave 2 History",
+        "description": "Pick the Wave 2 (or type its Bluetooth address).",
+        "data": { "address": "Bluetooth address" }
+      },
+      "bluetooth_confirm": {
+        "description": "Backfill the stored history of {name} into Home Assistant statistics?"
+      }
+    },
+    "error": { "invalid_address": "That is not a Bluetooth MAC address." },
+    "abort": { "already_configured": "This device is already set up." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "History import",
+        "data": {
+          "sync_interval_hours": "Sync every (hours)",
+          "import_mode": "Import into (both = sensors + own statistics, entity = sensors only, external = own statistics only)"
+        }
+      }
+    }
+  },
+  "services": {
+    "sync": {
+      "name": "Sync history",
+      "description": "Download the Wave 2's stored history and import it into long-term statistics.",
+      "fields": { "address": { "name": "Bluetooth address", "description": "Limit to one device." } }
+    }
+  }
+}
